@@ -24,9 +24,11 @@ export default class PuzzleScene extends Phaser.Scene {
         this.SNAP_THRESHOLD = 30;
         this.totalPieces = regionData.length;
         this.lockedPieces = 0;
+        this.hintsLeft = 3; // Max hints
         this.startTime = 0;
         this.timerEvent = null;
         this.isGameActive = true;
+        this.lastClickTime = 0; // For double-click detection
 
         // --- Setup Background ---
         const bg = this.add.image(this.cameras.main.centerX, this.cameras.main.centerY, 'background_guide');
@@ -63,6 +65,15 @@ export default class PuzzleScene extends Phaser.Scene {
             piece.setData('name', region.name);
             piece.setData('locked', false);
 
+            // Double-click handler for hints
+            piece.on('pointerdown', () => {
+                const currentTime = Date.now();
+                if (currentTime - this.lastClickTime < 300) {
+                    this.useHint(piece);
+                }
+                this.lastClickTime = currentTime;
+            });
+
             this.pieces.push(piece);
         });
 
@@ -93,11 +104,35 @@ export default class PuzzleScene extends Phaser.Scene {
         });
     }
 
+    useHint(piece) {
+        if (!this.isGameActive || piece.getData('locked') || this.hintsLeft <= 0) return;
+
+        this.hintsLeft--;
+        this.updateHintsUI();
+
+        // Auto-solve the piece
+        const correctX = piece.getData('correctX');
+        const correctY = piece.getData('correctY');
+
+        this.tweens.add({
+            targets: piece,
+            x: correctX,
+            y: correctY,
+            duration: 500,
+            ease: 'Power2',
+            onComplete: () => {
+                this.checkSnap(piece);
+            }
+        });
+    }
+
     setupUI() {
         this.updateProgressUI(0, this.totalPieces);
         this.updateTimerUI("00:00");
+        this.updateHintsUI();
         this.hideWinModal();
         this.hideFactToast();
+        this.hideRegionName();
 
         this.startTime = Date.now();
         if (this.timerEvent) this.timerEvent.remove();
@@ -122,6 +157,11 @@ export default class PuzzleScene extends Phaser.Scene {
             playAgainBtn.parentNode.replaceChild(newBtn, playAgainBtn);
             newBtn.onclick = () => this.restartGame();
         }
+    }
+
+    updateHintsUI() {
+        const hintsEl = document.getElementById('hints');
+        if (hintsEl) hintsEl.innerText = this.hintsLeft;
     }
 
     onTimerTick() {
@@ -176,6 +216,24 @@ export default class PuzzleScene extends Phaser.Scene {
         if (toast) toast.classList.remove('visible');
     }
 
+    showRegionName(name) {
+        const toast = document.getElementById('region-name-toast');
+        if (toast) {
+            toast.innerText = name;
+            toast.classList.add('visible');
+
+            if (this.regionNameTimer) this.regionNameTimer.remove();
+            this.regionNameTimer = this.time.delayedCall(2000, () => {
+                toast.classList.remove('visible');
+            });
+        }
+    }
+
+    hideRegionName() {
+        const toast = document.getElementById('region-name-toast');
+        if (toast) toast.classList.remove('visible');
+    }
+
     checkSnap(piece) {
         const correctX = piece.getData('correctX');
         const correctY = piece.getData('correctY');
@@ -199,6 +257,10 @@ export default class PuzzleScene extends Phaser.Scene {
 
             this.lockedPieces++;
             this.updateProgressUI(this.lockedPieces, this.totalPieces);
+
+            // Show Region Name
+            const regionName = piece.getData('name');
+            this.showRegionName(regionName);
 
             // Show a random fact
             const randomFact = Phaser.Utils.Array.GetRandom(factsData);

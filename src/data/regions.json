@@ -1,0 +1,731 @@
+[
+  {
+    "id": "Abra",
+    "name": "Abra",
+    "image": "/assets/regions_new/Abra.png",
+    "correctX": -47.0,
+    "correctY": -230.0,
+    "width": 33,
+    "height": 40
+  },
+  {
+    "id": "AgusandelNorte",
+    "name": "AgusandelNorte",
+    "image": "/assets/regions_new/AgusandelNorte.png",
+    "correctX": 181.0,
+    "correctY": 183.0,
+    "width": 29,
+    "height": 40
+  },
+  {
+    "id": "AgusandelSur",
+    "name": "AgusandelSur",
+    "image": "/assets/regions_new/AgusandelSur.png",
+    "correctX": 196.0,
+    "correctY": 206.0,
+    "width": 55,
+    "height": 64
+  },
+  {
+    "id": "Aklan",
+    "name": "Aklan",
+    "image": "/assets/regions_new/Aklan.png",
+    "correctX": 22.0,
+    "correctY": 57.0,
+    "width": 37,
+    "height": 34
+  },
+  {
+    "id": "Albay",
+    "name": "Albay",
+    "image": "/assets/regions_new/Albay.png",
+    "correctX": 96.5,
+    "correctY": -20.5,
+    "width": 46,
+    "height": 27
+  },
+  {
+    "id": "Antique",
+    "name": "Antique",
+    "image": "/assets/regions_new/Antique.png",
+    "correctX": 2.0,
+    "correctY": 76.0,
+    "width": 51,
+    "height": 84
+  },
+  {
+    "id": "Apayao",
+    "name": "Apayao",
+    "image": "/assets/regions_new/Apayao.png",
+    "correctX": -26.5,
+    "correctY": -255.0,
+    "width": 28,
+    "height": 46
+  },
+  {
+    "id": "Aurora",
+    "name": "Aurora",
+    "image": "/assets/regions_new/Aurora.png",
+    "correctX": 1.0,
+    "correctY": -142.5,
+    "width": 49,
+    "height": 75
+  },
+  {
+    "id": "Basilan",
+    "name": "Basilan",
+    "image": "/assets/regions_new/Basilan.png",
+    "correctX": 7.5,
+    "correctY": 302.5,
+    "width": 48,
+    "height": 31
+  },
+  {
+    "id": "Bataan",
+    "name": "Bataan",
+    "image": "/assets/regions_new/Bataan.png",
+    "correctX": -65.0,
+    "correctY": -88.0,
+    "width": 21,
+    "height": 28
+  },
+  {
+    "id": "Batanes",
+    "name": "Batanes",
+    "image": "/assets/regions_new/Batanes.png",
+    "correctX": 7.0,
+    "correctY": -380.0,
+    "width": 13,
+    "height": 40
+  },
+  {
+    "id": "Batangas",
+    "name": "Batangas",
+    "image": "/assets/regions_new/Batangas.png",
+    "correctX": -38.0,
+    "correctY": -51.0,
+    "width": 49,
+    "height": 36
+  },
+  {
+    "id": "Benguet",
+    "name": "Benguet",
+    "image": "/assets/regions_new/Benguet.png",
+    "correctX": -52.0,
+    "correctY": -181.5,
+    "width": 23,
+    "height": 37
+  },
+  {
+    "id": "Biliran",
+    "name": "Biliran",
+    "image": "/assets/regions_new/Biliran.png",
+    "correctX": 130.0,
+    "correctY": 58.0,
+    "width": 19,
+    "height": 18
+  },
+  {
+    "id": "Bohol",
+    "name": "Bohol",
+    "image": "/assets/regions_new/Bohol.png",
+    "correctX": 116.5,
+    "correctY": 143.5,
+    "width": 48,
+    "height": 39
+  },
+  {
+    "id": "Bukidnon",
+    "name": "Bukidnon",
+    "image": "/assets/regions_new/Bukidnon.png",
+    "correctX": 156.0,
+    "correctY": 234.5,
+    "width": 47,
+    "height": 59
+  },
+  {
+    "id": "Bulacan",
+    "name": "Bulacan",
+    "image": "/assets/regions_new/Bulacan.png",
+    "correctX": -36.5,
+    "correctY": -104.0,
+    "width": 34,
+    "height": 30
+  },
+  {
+    "id": "Cagayan",
+    "name": "Cagayan",
+    "image": "/assets/regions_new/Cagayan.png",
+    "correctX": -5.5,
+    "correctY": -287.0,
+    "width": 68,
+    "height": 120
+  },
+  {
+    "id": "CamarinesNorte",
+    "name": "CamarinesNorte",
+    "image": "/assets/regions_new/CamarinesNorte.png",
+    "correctX": 46.0,
+    "correctY": -65.0,
+    "width": 41,
+    "height": 34
+  },
+  {
+    "id": "CamarinesSur",
+    "name": "CamarinesSur",
+    "image": "/assets/regions_new/CamarinesSur.png",
+    "correctX": 73.5,
+    "correctY": -42.5,
+    "width": 72,
+    "height": 43
+  },
+  {
+    "id": "Camiguin",
+    "name": "Camiguin",
+    "image": "/assets/regions_new/Camiguin.png",
+    "correctX": 143.5,
+    "correctY": 178.0,
+    "width": 10,
+    "height": 10
+  },
+  {
+    "id": "Capiz",
+    "name": "Capiz",
+    "image": "/assets/regions_new/Capiz.png",
+    "correctX": 43.0,
+    "correctY": 69.5,
+    "width": 45,
+    "height": 25
+  },
+  {
+    "id": "Catanduanes",
+    "name": "Catanduanes",
+    "image": "/assets/regions_new/Catanduanes.png",
+    "correctX": 119.0,
+    "correctY": -48.0,
+    "width": 21,
+    "height": 30
+  },
+  {
+    "id": "Cavite",
+    "name": "Cavite",
+    "image": "/assets/regions_new/Cavite.png",
+    "correctX": -44.5,
+    "correctY": -70.5,
+    "width": 24,
+    "height": 23
+  },
+  {
+    "id": "Cebu",
+    "name": "Cebu",
+    "image": "/assets/regions_new/Cebu.png",
+    "correctX": 105.5,
+    "correctY": 113.0,
+    "width": 62,
+    "height": 106
+  },
+  {
+    "id": "CompostelaValley",
+    "name": "CompostelaValley",
+    "image": "/assets/regions_new/CompostelaValley.png",
+    "correctX": 205.0,
+    "correctY": 257.0,
+    "width": 31,
+    "height": 46
+  },
+  {
+    "id": "DavaodelNorte",
+    "name": "DavaodelNorte",
+    "image": "/assets/regions_new/DavaodelNorte.png",
+    "correctX": 186.0,
+    "correctY": 261.5,
+    "width": 35,
+    "height": 55
+  },
+  {
+    "id": "DavaodelSur",
+    "name": "DavaodelSur",
+    "image": "/assets/regions_new/DavaodelSur.png",
+    "correctX": 177.0,
+    "correctY": 309.0,
+    "width": 31,
+    "height": 108
+  },
+  {
+    "id": "DavaoOriental",
+    "name": "DavaoOriental",
+    "image": "/assets/regions_new/DavaoOriental.png",
+    "correctX": 218.5,
+    "correctY": 276.5,
+    "width": 32,
+    "height": 85
+  },
+  {
+    "id": "DinagatIslands",
+    "name": "DinagatIslands",
+    "image": "/assets/regions_new/DinagatIslands.png",
+    "correctX": 186.0,
+    "correctY": 129.5,
+    "width": 13,
+    "height": 31
+  },
+  {
+    "id": "EasternSamar",
+    "name": "EasternSamar",
+    "image": "/assets/regions_new/EasternSamar.png",
+    "correctX": 183.5,
+    "correctY": 63.0,
+    "width": 42,
+    "height": 82
+  },
+  {
+    "id": "Guimaras",
+    "name": "Guimaras",
+    "image": "/assets/regions_new/Guimaras.png",
+    "correctX": 41.5,
+    "correctY": 111.0,
+    "width": 14,
+    "height": 22
+  },
+  {
+    "id": "Ifugao",
+    "name": "Ifugao",
+    "image": "/assets/regions_new/Ifugao.png",
+    "correctX": -25.5,
+    "correctY": -194.5,
+    "width": 36,
+    "height": 25
+  },
+  {
+    "id": "IlocosNorte",
+    "name": "IlocosNorte",
+    "image": "/assets/regions_new/IlocosNorte.png",
+    "correctX": -51.5,
+    "correctY": -259.5,
+    "width": 28,
+    "height": 47
+  },
+  {
+    "id": "IlocosSur",
+    "name": "IlocosSur",
+    "image": "/assets/regions_new/IlocosSur.png",
+    "correctX": -56.5,
+    "correctY": -216.0,
+    "width": 26,
+    "height": 62
+  },
+  {
+    "id": "Iloilo",
+    "name": "Iloilo",
+    "image": "/assets/regions_new/Iloilo.png",
+    "correctX": 45.0,
+    "correctY": 86.0,
+    "width": 67,
+    "height": 58
+  },
+  {
+    "id": "Isabela",
+    "name": "Isabela",
+    "image": "/assets/regions_new/Isabela.png",
+    "correctX": 8.0,
+    "correctY": -201.0,
+    "width": 59,
+    "height": 58
+  },
+  {
+    "id": "Kalinga",
+    "name": "Kalinga",
+    "image": "/assets/regions_new/Kalinga.png",
+    "correctX": -22.5,
+    "correctY": -223.0,
+    "width": 38,
+    "height": 26
+  },
+  {
+    "id": "LaUnion",
+    "name": "LaUnion",
+    "image": "/assets/regions_new/LaUnion.png",
+    "correctX": -64.5,
+    "correctY": -181.5,
+    "width": 16,
+    "height": 35
+  },
+  {
+    "id": "Laguna",
+    "name": "Laguna",
+    "image": "/assets/regions_new/Laguna.png",
+    "correctX": -21.5,
+    "correctY": -70.0,
+    "width": 32,
+    "height": 30
+  },
+  {
+    "id": "LanaodelNorte",
+    "name": "LanaodelNorte",
+    "image": "/assets/regions_new/LanaodelNorte.png",
+    "correctX": 113.5,
+    "correctY": 233.5,
+    "width": 48,
+    "height": 33
+  },
+  {
+    "id": "LanaodelSur",
+    "name": "LanaodelSur",
+    "image": "/assets/regions_new/LanaodelSur.png",
+    "correctX": 124.0,
+    "correctY": 244.0,
+    "width": 49,
+    "height": 40
+  },
+  {
+    "id": "Leyte",
+    "name": "Leyte",
+    "image": "/assets/regions_new/Leyte.png",
+    "correctX": 143.0,
+    "correctY": 95.0,
+    "width": 45,
+    "height": 68
+  },
+  {
+    "id": "Maguindanao",
+    "name": "Maguindanao",
+    "image": "/assets/regions_new/Maguindanao.png",
+    "correctX": 131.5,
+    "correctY": 275.5,
+    "width": 52,
+    "height": 49
+  },
+  {
+    "id": "Marinduque",
+    "name": "Marinduque",
+    "image": "/assets/regions_new/Marinduque.png",
+    "correctX": 11.5,
+    "correctY": -27.0,
+    "width": 20,
+    "height": 20
+  },
+  {
+    "id": "Masbate",
+    "name": "Masbate",
+    "image": "/assets/regions_new/Masbate.png",
+    "correctX": 83.5,
+    "correctY": 18.5,
+    "width": 62,
+    "height": 73
+  },
+  {
+    "id": "MetropolitanManila",
+    "name": "MetropolitanManila",
+    "image": "/assets/regions_new/MetropolitanManila.png",
+    "correctX": -35.5,
+    "correctY": -84.0,
+    "width": 12,
+    "height": 22
+  },
+  {
+    "id": "MisamisOccidental",
+    "name": "MisamisOccidental",
+    "image": "/assets/regions_new/MisamisOccidental.png",
+    "correctX": 94.5,
+    "correctY": 217.5,
+    "width": 16,
+    "height": 33
+  },
+  {
+    "id": "MisamisOriental",
+    "name": "MisamisOriental",
+    "image": "/assets/regions_new/MisamisOriental.png",
+    "correctX": 145.5,
+    "correctY": 202.0,
+    "width": 50,
+    "height": 42
+  },
+  {
+    "id": "MountainProvince",
+    "name": "MountainProvince",
+    "image": "/assets/regions_new/MountainProvince.png",
+    "correctX": -29.0,
+    "correctY": -205.5,
+    "width": 39,
+    "height": 25
+  },
+  {
+    "id": "NegrosOccidental",
+    "name": "NegrosOccidental",
+    "image": "/assets/regions_new/NegrosOccidental.png",
+    "correctX": 58.5,
+    "correctY": 126.0,
+    "width": 60,
+    "height": 80
+  },
+  {
+    "id": "NegrosOriental",
+    "name": "NegrosOriental",
+    "image": "/assets/regions_new/NegrosOriental.png",
+    "correctX": 58.5,
+    "correctY": 150.5,
+    "width": 36,
+    "height": 67
+  },
+  {
+    "id": "NorthCotabato",
+    "name": "NorthCotabato",
+    "image": "/assets/regions_new/NorthCotabato.png",
+    "correctX": 148.5,
+    "correctY": 273.0,
+    "width": 48,
+    "height": 48
+  },
+  {
+    "id": "NorthernSamar",
+    "name": "NorthernSamar",
+    "image": "/assets/regions_new/NorthernSamar.png",
+    "correctX": 141.5,
+    "correctY": 18.5,
+    "width": 66,
+    "height": 31
+  },
+  {
+    "id": "NuevaEcija",
+    "name": "NuevaEcija",
+    "image": "/assets/regions_new/NuevaEcija.png",
+    "correctX": -37.5,
+    "correctY": -137.0,
+    "width": 38,
+    "height": 48
+  },
+  {
+    "id": "NuevaVizcaya",
+    "name": "NuevaVizcaya",
+    "image": "/assets/regions_new/NuevaVizcaya.png",
+    "correctX": -31.5,
+    "correctY": -166.5,
+    "width": 36,
+    "height": 49
+  },
+  {
+    "id": "OccidentalMindoro",
+    "name": "OccidentalMindoro",
+    "image": "/assets/regions_new/OccidentalMindoro.png",
+    "correctX": -55.0,
+    "correctY": -9.5,
+    "width": 61,
+    "height": 85
+  },
+  {
+    "id": "OrientalMindoro",
+    "name": "OrientalMindoro",
+    "image": "/assets/regions_new/OrientalMindoro.png",
+    "correctX": -28.5,
+    "correctY": -2.0,
+    "width": 38,
+    "height": 66
+  },
+  {
+    "id": "Palawan",
+    "name": "Palawan",
+    "image": "/assets/regions_new/Palawan.png",
+    "correctX": -127.5,
+    "correctY": 133.0,
+    "width": 214,
+    "height": 252
+  },
+  {
+    "id": "Pampanga",
+    "name": "Pampanga",
+    "image": "/assets/regions_new/Pampanga.png",
+    "correctX": -53.0,
+    "correctY": -106.5,
+    "width": 31,
+    "height": 25
+  },
+  {
+    "id": "Pangasinan",
+    "name": "Pangasinan",
+    "image": "/assets/regions_new/Pangasinan.png",
+    "correctX": -69.5,
+    "correctY": -155.5,
+    "width": 58,
+    "height": 41
+  },
+  {
+    "id": "Quezon",
+    "name": "Quezon",
+    "image": "/assets/regions_new/Quezon.png",
+    "correctX": 72.0,
+    "correctY": 0.5,
+    "width": 195,
+    "height": 233
+  },
+  {
+    "id": "Quirino",
+    "name": "Quirino",
+    "image": "/assets/regions_new/Quirino.png",
+    "correctX": -2.5,
+    "correctY": -167.5,
+    "width": 42,
+    "height": 37
+  },
+  {
+    "id": "Rizal",
+    "name": "Rizal",
+    "image": "/assets/regions_new/Rizal.png",
+    "correctX": -23.0,
+    "correctY": -85.5,
+    "width": 19,
+    "height": 31
+  },
+  {
+    "id": "Romblon",
+    "name": "Romblon",
+    "image": "/assets/regions_new/Romblon.png",
+    "correctX": 21.0,
+    "correctY": 14.5,
+    "width": 51,
+    "height": 49
+  },
+  {
+    "id": "Samar",
+    "name": "Samar",
+    "image": "/assets/regions_new/Samar.png",
+    "correctX": 144.0,
+    "correctY": 54.0,
+    "width": 57,
+    "height": 62
+  },
+  {
+    "id": "Sarangani",
+    "name": "Sarangani",
+    "image": "/assets/regions_new/Sarangani.png",
+    "correctX": 154.5,
+    "correctY": 330.5,
+    "width": 58,
+    "height": 45
+  },
+  {
+    "id": "Siquijor",
+    "name": "Siquijor",
+    "image": "/assets/regions_new/Siquijor.png",
+    "correctX": 88.0,
+    "correctY": 176.5,
+    "width": 13,
+    "height": 11
+  },
+  {
+    "id": "Sorsogon",
+    "name": "Sorsogon",
+    "image": "/assets/regions_new/Sorsogon.png",
+    "correctX": 101.0,
+    "correctY": 0.0,
+    "width": 35,
+    "height": 30
+  },
+  {
+    "id": "SouthCotabato",
+    "name": "SouthCotabato",
+    "image": "/assets/regions_new/SouthCotabato.png",
+    "correctX": 146.0,
+    "correctY": 316.0,
+    "width": 49,
+    "height": 36
+  },
+  {
+    "id": "SouthernLeyte",
+    "name": "SouthernLeyte",
+    "image": "/assets/regions_new/SouthernLeyte.png",
+    "correctX": 158.5,
+    "correctY": 125.0,
+    "width": 28,
+    "height": 36
+  },
+  {
+    "id": "SultanKudarat",
+    "name": "SultanKudarat",
+    "image": "/assets/regions_new/SultanKudarat.png",
+    "correctX": 138.0,
+    "correctY": 307.0,
+    "width": 59,
+    "height": 38
+  },
+  {
+    "id": "Sulu",
+    "name": "Sulu",
+    "image": "/assets/regions_new/Sulu.png",
+    "correctX": -47.0,
+    "correctY": 334.0,
+    "width": 113,
+    "height": 48
+  },
+  {
+    "id": "SurigaodelNorte",
+    "name": "SurigaodelNorte",
+    "image": "/assets/regions_new/SurigaodelNorte.png",
+    "correctX": 195.5,
+    "correctY": 152.5,
+    "width": 40,
+    "height": 37
+  },
+  {
+    "id": "SurigaodelSur",
+    "name": "SurigaodelSur",
+    "image": "/assets/regions_new/SurigaodelSur.png",
+    "correctX": 210.5,
+    "correctY": 200.0,
+    "width": 36,
+    "height": 78
+  },
+  {
+    "id": "Tarlac",
+    "name": "Tarlac",
+    "image": "/assets/regions_new/Tarlac.png",
+    "correctX": -62.0,
+    "correctY": -131.0,
+    "width": 31,
+    "height": 36
+  },
+  {
+    "id": "Tawi_Tawi",
+    "name": "Tawi-Tawi",
+    "image": "/assets/regions_new/Tawi_Tawi.png",
+    "correctX": -115.0,
+    "correctY": 318.0,
+    "width": 127,
+    "height": 164
+  },
+  {
+    "id": "Zambales",
+    "name": "Zambales",
+    "image": "/assets/regions_new/Zambales.png",
+    "correctX": -79.5,
+    "correctY": -119.5,
+    "width": 34,
+    "height": 55
+  },
+  {
+    "id": "ZamboangadelNorte",
+    "name": "ZamboangadelNorte",
+    "image": "/assets/regions_new/ZamboangadelNorte.png",
+    "correctX": 47.0,
+    "correctY": 234.0,
+    "width": 81,
+    "height": 84
+  },
+  {
+    "id": "ZamboangadelSur",
+    "name": "ZamboangadelSur",
+    "image": "/assets/regions_new/ZamboangadelSur.png",
+    "correctX": 50.0,
+    "correctY": 256.0,
+    "width": 87,
+    "height": 68
+  },
+  {
+    "id": "ZamboangaSibugay",
+    "name": "ZamboangaSibugay",
+    "image": "/assets/regions_new/ZamboangaSibugay.png",
+    "correctX": 43.5,
+    "correctY": 253.5,
+    "width": 44,
+    "height": 33
+  }
+]

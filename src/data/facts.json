@@ -1,22 +1,23 @@
-[
-    "The Philippines consists of over 7,600 islands.",
-    "Manila is one of the most densely populated cities in the world.",
-    "The Philippines is the world's second-largest archipelago.",
-    "Palawan has been voted the best island in the world multiple times.",
-    "The Chocolate Hills in Bohol turn brown in the dry season.",
-    "The Philippine Eagle is one of the largest eagles in the world.",
-    "Filipinos are known for their hospitality and warmth.",
-    "The Jeepney is a popular mode of public transport in the Philippines.",
-    "Boracay is famous for its white sand beaches.",
-    "Mayon Volcano is known for its perfect cone shape.",
-    "The Philippines is the text messaging capital of the world.",
-    "Halo-halo is a popular Filipino dessert.",
-    "The Tarsier, found in Bohol, is one of the world's smallest primates.",
-    "San Juanico Bridge connects Samar and Leyte.",
-    "Vigan is a well-preserved Spanish colonial town.",
-    "Siargao is the surfing capital of the Philippines.",
-    "Batanes is known for its stone houses and rolling hills.",
-    "Davao City is one of the safest cities in Southeast Asia.",
-    "Cebu is the oldest city in the Philippines.",
-    "Rizal Park is a historical urban park in Manila."
-]
+{
+    "general": [
+        "The Philippines consists of over 7,600 islands.",
+        "The Philippines is the world's second-largest archipelago.",
+        "Filipinos are known for their hospitality and warmth.",
+        "The Jeepney is a popular mode of public transport in the Philippines.",
+        "The Philippines is the text messaging capital of the world.",
+        "Halo-halo is a popular Filipino dessert.",
+        "San Juanico Bridge connects Samar and Leyte.",
+        "Vigan is a well-preserved Spanish colonial town.",
+        "Rizal Park is a historical urban park in Manila."
+    ],
+    "MetropolitanManila": "Manila is one of the most densely populated cities in the world.",
+    "Palawan": "Palawan has been voted the best island in the world multiple times.",
+    "Bohol": "The Chocolate Hills in Bohol turn brown in the dry season.",
+    "Davao": "The Philippine Eagle is one of the largest eagles in the world.",
+    "Aklan": "Boracay is famous for its white sand beaches.",
+    "Albay": "Mayon Volcano is known for its perfect cone shape.",
+    "SurigaodelNorte": "Siargao is the surfing capital of the Philippines.",
+    "Batanes": "Batanes is known for its stone houses and rolling hills.",
+    "DavaodelSur": "Davao City is one of the safest cities in Southeast Asia.",
+    "Cebu": "Cebu is the oldest city in the Philippines."
+}

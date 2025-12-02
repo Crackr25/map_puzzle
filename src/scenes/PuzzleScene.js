@@ -10,11 +10,18 @@ export default class PuzzleScene extends Phaser.Scene {
     preload() {
         // Load background guide
         this.load.image('background_guide', '/assets/regions_new/full_map_guide.png');
+        this.load.image('satellite_map', '/assets/regions_new/satellite_map.png');
 
         // Load region pieces based on imported data
         regionData.forEach(region => {
             this.load.image(region.id, region.image);
         });
+
+        // Load Audio
+        this.load.audio('pickup', '/assets/sounds/pickup.mp3');
+        this.load.audio('drop', '/assets/sounds/drop.mp3');
+        this.load.audio('snap', '/assets/sounds/snap.mp3');
+        this.load.audio('win', '/assets/sounds/win.mp3');
     }
 
     create() {
@@ -40,8 +47,81 @@ export default class PuzzleScene extends Phaser.Scene {
         const scale = Math.min(scaleX, scaleY);
         bg.setScale(scale);
 
+
+
+        // --- Create Land Mask (for Dim Background) ---
+        // This removes the sea background from the dim satellite map
+        const landMaskTexture = this.make.renderTexture({
+            x: 0,
+            y: 0,
+            width: this.cameras.main.width,
+            height: this.cameras.main.height
+        }, false);
+        landMaskTexture.setOrigin(0, 0);
+
+        // We will populate this land mask after creating pieces, 
+        // or we can iterate regionData now since we have it.
+        // Let's iterate regionData to draw the full map shape.
+
+        // Note: We need to use the same scale as the pieces will use.
+        // The pieces use 'this.mapScale' which is 'scale'.
+
+
+
+        const landMask = landMaskTexture.createBitmapMask();
+        // bgDim.setMask(landMask); // DEBUG: Disable mask to check bgDim visibility
+
+
+
+        // Keep original guide visible
+        bg.setVisible(true);
+
         this.mapCenter = { x: this.cameras.main.centerX, y: this.cameras.main.centerY };
         this.mapScale = scale;
+
+        // --- JUICE: Particle System ---
+        // Create a simple texture for particles if not exists
+        if (!this.textures.exists('particle')) {
+            const graphics = this.make.graphics({ x: 0, y: 0, add: false });
+            graphics.fillStyle(0xffffff, 1);
+            graphics.fillCircle(4, 4, 4);
+            graphics.generateTexture('particle', 8, 8);
+        }
+
+        // Snap Particles
+        this.snapEmitter = this.add.particles(0, 0, 'particle', {
+            lifespan: 600,
+            speed: { min: 100, max: 200 },
+            scale: { start: 1, end: 0 },
+            alpha: { start: 1, end: 0 },
+            tint: [0xff0000, 0x00ff00, 0x0000ff, 0xffff00],
+            emitting: false
+        });
+        this.snapEmitter.setDepth(1000);
+
+        // --- AMBIENT: Clouds/Waves ---
+        if (!this.textures.exists('cloud')) {
+            const graphics = this.make.graphics({ x: 0, y: 0, add: false });
+            graphics.fillStyle(0xffffff, 1);
+            // Fluffier cloud texture
+            graphics.fillCircle(25, 25, 25);
+            graphics.fillCircle(50, 20, 30);
+            graphics.fillCircle(80, 25, 25);
+            graphics.fillCircle(40, 40, 20);
+            graphics.fillCircle(70, 40, 20);
+            graphics.generateTexture('cloud', 110, 70);
+        }
+
+        this.clouds = [];
+
+        // Layer 1: Back (Small, Slow, Low Opacity)
+        this.createCloudLayer(5, 0.5, 0.05, 10); // count, scale, alpha, speed
+
+        // Layer 2: Mid (Medium, Medium, Medium Opacity)
+        this.createCloudLayer(4, 1.0, 0.1, 20);
+
+        // Layer 3: Front (Large, Fast, Very Low Opacity - Fog)
+        this.createCloudLayer(3, 2.5, 0.03, 30);
 
         // --- Create Pieces ---
         this.pieces = [];
@@ -83,18 +163,47 @@ export default class PuzzleScene extends Phaser.Scene {
             this.children.bringToTop(gameObject);
             gameObject.setAlpha(0.8);
             gameObject.setScale(this.mapScale * 1.1);
+
+            // JUICE: Shadow Effect
+            const shadow = this.add.image(gameObject.x + 10, gameObject.y + 10, gameObject.texture.key);
+            shadow.setScale(this.mapScale * 1.1);
+            shadow.setTint(0x000000);
+            shadow.setAlpha(0.3);
+            shadow.setDepth(gameObject.depth - 1);
+            gameObject.setData('shadow', shadow);
+
+            // JUICE: Audio
+            this.playSound('pickup');
         });
 
         this.input.on('drag', (pointer, gameObject, dragX, dragY) => {
             if (gameObject.getData('locked') || !this.isGameActive) return;
             gameObject.x = dragX;
             gameObject.y = dragY;
+
+            // Update shadow position
+            const shadow = gameObject.getData('shadow');
+            if (shadow) {
+                shadow.x = dragX + 10;
+                shadow.y = dragY + 10;
+            }
         });
 
         this.input.on('dragend', (pointer, gameObject) => {
             if (gameObject.getData('locked') || !this.isGameActive) return;
             gameObject.setAlpha(1);
             gameObject.setScale(this.mapScale);
+
+            // Remove shadow
+            const shadow = gameObject.getData('shadow');
+            if (shadow) {
+                shadow.destroy();
+                gameObject.setData('shadow', null);
+            }
+
+            // JUICE: Audio
+            this.playSound('drop');
+
             this.checkSnap(gameObject);
         });
 
@@ -157,6 +266,32 @@ export default class PuzzleScene extends Phaser.Scene {
             playAgainBtn.parentNode.replaceChild(newBtn, playAgainBtn);
             newBtn.onclick = () => this.restartGame();
         }
+
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        if (shuffleBtn) {
+            const newBtn = shuffleBtn.cloneNode(true);
+            shuffleBtn.parentNode.replaceChild(newBtn, shuffleBtn);
+            newBtn.onclick = () => this.shuffleMissingPieces();
+        }
+    }
+
+    shuffleMissingPieces() {
+        if (!this.isGameActive) return;
+
+        this.pieces.forEach(piece => {
+            if (!piece.getData('locked')) {
+                const startX = Phaser.Math.Between(50, this.cameras.main.width - 50);
+                const startY = Phaser.Math.Between(50, this.cameras.main.height - 50);
+
+                this.tweens.add({
+                    targets: piece,
+                    x: startX,
+                    y: startY,
+                    duration: 500,
+                    ease: 'Power2'
+                });
+            }
+        });
     }
 
     updateHintsUI() {
@@ -253,7 +388,15 @@ export default class PuzzleScene extends Phaser.Scene {
             });
 
             piece.setTint(0x00ff00);
-            this.time.delayedCall(300, () => piece.clearTint());
+            this.time.delayedCall(300, () => {
+                piece.clearTint();
+            });
+
+            // JUICE: Snap Particles
+            this.snapEmitter.explode(20, piece.x, piece.y);
+
+            // JUICE: Audio
+            this.playSound('snap');
 
             this.lockedPieces++;
             this.updateProgressUI(this.lockedPieces, this.totalPieces);
@@ -262,9 +405,15 @@ export default class PuzzleScene extends Phaser.Scene {
             const regionName = piece.getData('name');
             this.showRegionName(regionName);
 
-            // Show a random fact
-            const randomFact = Phaser.Utils.Array.GetRandom(factsData);
-            this.showFactToast(randomFact);
+            // Show a random fact or specific fact
+            const regionId = piece.getData('id');
+            let fact = factsData[regionId];
+
+            if (!fact) {
+                fact = Phaser.Utils.Array.GetRandom(factsData.general);
+            }
+
+            this.showFactToast(fact);
 
             this.checkWinCondition();
         }
@@ -287,9 +436,67 @@ export default class PuzzleScene extends Phaser.Scene {
 
         this.showWinModal(timeString);
         this.cameras.main.flash(500);
+
+        // JUICE: Win Confetti
+        const confetti = this.add.particles(0, 0, 'particle', {
+            x: { min: 0, max: this.cameras.main.width },
+            y: -50,
+            lifespan: 4000,
+            speedY: { min: 100, max: 300 },
+            scale: { start: 1, end: 0.5 },
+            rotate: { min: 0, max: 360 },
+            tint: [0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff00ff, 0x00ffff],
+            frequency: 50,
+            gravityY: 100
+        });
+        confetti.setDepth(2000);
+
+        // JUICE: Audio
+        this.playSound('win');
     }
 
     restartGame() {
         this.scene.restart();
+    }
+
+    createCloudLayer(count, scale, alpha, speed) {
+        for (let i = 0; i < count; i++) {
+            const x = Phaser.Math.Between(0, this.cameras.main.width);
+            const y = Phaser.Math.Between(0, this.cameras.main.height);
+            const cloud = this.add.image(x, y, 'cloud');
+            cloud.setAlpha(alpha);
+            cloud.setScale(scale);
+            cloud.setDepth(-1); // Behind everything
+
+            // Store speed in the cloud object for update loop
+            cloud.setData('speed', speed * Phaser.Math.FloatBetween(0.8, 1.2));
+
+            this.clouds.push(cloud);
+        }
+    }
+
+    update(time, delta) {
+        // Drifting Clouds
+        if (this.clouds) {
+            this.clouds.forEach(cloud => {
+                const speed = cloud.getData('speed');
+                cloud.x += speed * (delta / 1000);
+
+                // Wrap around
+                if (cloud.x > this.cameras.main.width + 100) {
+                    cloud.x = -100;
+                    cloud.y = Phaser.Math.Between(0, this.cameras.main.height);
+                }
+            });
+        }
+    }
+
+    playSound(key) {
+        if (this.cache.audio.exists(key)) {
+            console.log(`Playing sound: ${key}`);
+            this.sound.play(key);
+        } else {
+            console.warn(`Sound not found in cache: ${key}`);
+        }
     }
 }

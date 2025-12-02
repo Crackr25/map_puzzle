@@ -6,7 +6,7 @@ const config = {
     width: window.innerWidth, // Responsive width
     height: window.innerHeight, // Responsive height
     parent: 'app',
-    backgroundColor: '#87CEEB', // Sky blue background
+    transparent: true, // Allow CSS background to show through
     scale: {
         mode: Phaser.Scale.RESIZE,
         autoCenter: Phaser.Scale.CENTER_BOTH
